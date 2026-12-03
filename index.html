@@ -49,6 +49,14 @@ input{flex:1 1 220px}
 .pic img{width:72%;height:72%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 6px 10px #0009)}
 .card h3{font-size:1.25rem;margin-top:8px}
 .rar{color:var(--c);font-weight:600;font-size:.95rem}
+.mag{color:#f0c4ff;font-size:.8rem;margin-top:2px}
+.chip.magc{--c:#d58cff}
+.note{background:#0f3a48;border-left:3px solid var(--accent);border-radius:8px;padding:10px 14px;margin-top:12px;font-size:.92rem}
+td.r,th.r{text-align:right}
+.tw{overflow-x:auto}
+code{background:#0f3a48;border-radius:6px;padding:1px 6px;font-size:.9em}
+ul.l{padding-left:20px;margin-top:6px}
+ul.l li+li{margin-top:4px}
 .bio{color:var(--mute);font-size:.85rem}
 .more{margin-top:10px;font:inherit;font-size:.8rem;color:var(--mute);background:none;border:1px solid var(--line);border-radius:8px;padding:3px 10px;cursor:pointer}
 .more:hover{color:var(--ink);border-color:var(--mute)}
@@ -74,8 +82,8 @@ footer{text-align:center;color:var(--mute);font-size:.88rem;padding:40px 20px 50
 <header class="wrap">
   <img src="logo.png" alt="OPSUCHT Logo" style="display:block;margin:0 auto;width:min(260px,60vw);height:auto">
   <h1>Fischiges Anglerleben</h1>
-  <p class="lead">Alle Custom-Fische des Angler-Jobs auf einen Blick: Biomgruppe, Seltenheit, Job-XP und eigene Tipps zu jedem Fang.</p>
-  <nav><a href="#fische">Fische</a><a href="#minigame">Minigame</a><a href="#biome">Biome</a><a href="#xp">Job-XP</a><a href="#groessen">Größen</a><a href="#extra">Trödel &amp; Schätze</a></nav>
+  <p class="lead">Alle Custom-Fische des Angler-Jobs auf einen Blick: Biomgruppe, Seltenheit, magische Varianten, Job-XP, Logbuch, Fischerei-NPC und Rucksack.</p>
+  <nav><a href="#fische">Fische</a><a href="#magisch">Magische Fische</a><a href="#minigame">Minigame</a><a href="#biome">Biome</a><a href="#xp">Job-XP</a><a href="#groessen">Größen</a><a href="#logbuch">Logbuch</a><a href="#npc">Fischerei-NPC</a><a href="#rucksack">Rucksack</a><a href="#extra">Trödel &amp; Schätze</a></nav>
 </header>
 
 <main class="wrap">
@@ -92,6 +100,17 @@ footer{text-align:center;color:var(--mute);font-size:.88rem;padding:40px 20px 50
   <div class="grid" id="grid"></div>
 </section>
 
+<section id="magisch">
+  <h2>✯ Magische Fische</h2>
+  <div class="cols">
+    <div class="box"><h3>Wann?</h3>
+      <p>Von <b>18:00 bis 24:00 Uhr</b> kannst du in allen Angelbiomen eine verzauberte Variante jedes Fisches fangen (erkennbar an ✯ Name ✯). Die Chance auf die magische Variante ist für alle Fische gleich – egal wie selten der Fisch sonst ist.</p></div>
+    <div class="box"><h3>Wofür?</h3>
+      <p>Magische Fänge erscheinen im Fischer-Logbuch. Jede neu entdeckte magische Art zählt für die Freischaltung der <a href="#garantiefang">Garantiefang-Köder</a>.</p>
+      <p class="muted"><span id="magcount"></span> Fische haben eine magische Variante – Sensationsfische nicht. Im Fisch-Filter oben mit „✯ Magisch“ anzeigen.</p></div>
+  </div>
+</section>
+
 <section id="minigame">
   <h2>Minigame</h2>
   <div class="cols">
@@ -100,8 +119,9 @@ footer{text-align:center;color:var(--mute);font-size:.88rem;padding:40px 20px 50
     <div class="box"><h3>„Hier ist zu wenig Wasser zum Angeln!“</h3>
       <p>Vom Haken aus müssen in 6 Blöcken Umkreis mindestens 30 Wasserblöcke in gerader Linie erreichbar sein (grob 5×6 Blöcke, Tiefe egal). Wirf weiter aufs offene Wasser. Köder und Fang gehen nicht verloren.</p></div>
     <div class="box"><h3>Biomgruppen</h3>
-      <p>Es zählt das Biom, in dem der Haken landet, nicht dein Standort. Keine Gruppe ist lukrativer als eine andere. In nicht aufgeführten Biomen sowie auf der Redstone-Welt und der Luxury-Island ist Fischen aktuell nicht möglich.</p>
-      <p class="muted">Das komplette Fischerei-Logbuch bringt bis zu 50 Mio. zusätzliche Job-XP.</p></div>
+      <p>Es zählt das Biom, in dem der Haken landet, nicht dein Standort. Keine Gruppe ist lukrativer als eine andere. Jede Gruppe hat eine feste Auswahl von 13 Custom-Fischen: 5 Häufige, 4 Epische, 2 Legendäre, 1 Spektakulärer und 1 Sensations-Fang.</p>
+      <p>Im End sowie in nicht aufgeführten Biomen und auf der Redstone-Welt ist Fischen als Fallback aktuell nicht möglich – das ist so gewollt. Über den Entdecker (Spezialisierung) lässt sich ein zusätzliches Fang-Biom freischalten.</p>
+      <p class="muted">Auf dem CityBuild kannst du ein Angelplot einrichten. Das komplette Fischerei-Logbuch bringt über die Spezialisierungen bis zu 50 Mio. zusätzliche Job-XP.</p></div>
   </div>
 </section>
 
@@ -113,22 +133,75 @@ footer{text-align:center;color:var(--mute);font-size:.88rem;padding:40px 20px 50
 
 <section id="xp">
   <h2>Job-XP je Fang</h2>
-  <div class="box"><table class="xp"><thead><tr><th>Kategorie / Seltenheit</th><th>Job-XP</th></tr></thead><tbody id="xpb"></tbody></table></div>
+  <div class="box"><table class="xp"><thead><tr><th>Kategorie / Seltenheit</th><th>Job-XP</th></tr></thead><tbody id="xpb"></tbody></table>
+    <p class="note">„Sensation“ ist so selten, dass der Fang eigens im Logbuch vermerkt wird. Du kannst ihn als Trophäe aufs Plot stellen oder für besonders viel Geld beim Fischerei-NPC verkaufen.</p></div>
 </section>
 
 <section id="groessen">
   <h2>Größenklassen</h2>
   <div class="box">
-    <p>Je größer der Fisch, desto mehr zahlt der Fischerei-NPC. Mit höherem Angler-Level werden größere Fische wahrscheinlicher.</p>
+    <p>Je größer der Fisch, desto mehr zahlt der Fischerei-NPC – dafür ist er schwerer zu fangen. Mit höherem Angler-Level werden größere Fische wahrscheinlicher; manche Größenklassen sind erst ab einem bestimmten Level fangbar.</p>
     <table class="sz" style="margin-top:12px"><thead><tr><th>Level</th><th>Klein</th><th>Mittel</th><th>Groß</th><th>Riesig</th></tr></thead><tbody id="szb"></tbody></table>
   </div>
+</section>
+
+<section id="logbuch">
+  <h2>Fischer-Logbuch</h2>
+  <div class="cols">
+    <div class="box"><h3>Öffnen</h3>
+      <p><code>/logbuch</code> zeigt dein Logbuch, <code>/logbuch &lt;Name&gt;</code> das eines anderen Spielers.</p>
+      <p>Die Fänge sind nach Größenklasse (Klein, Mittel, Groß, Riesig) sortiert, innerhalb einer Klasse nach Seltenheit filterbar. Zu jedem Fang: Bild, Name, Fangdatum und Biomgruppe. Noch nicht gefangene Fische sind graue Platzhalter.</p></div>
+    <div class="box"><h3>Fortschritt &amp; Belohnungen</h3>
+      <p>Das Infosymbol zeigt deinen Gesamtfortschritt in der gewählten Größenklasse. Für alle Fische einer Größenklasse gibt es über die Spezialisierungen teils mehrere Millionen Job-XP – insgesamt bis zu 50 Mio.</p>
+      <p class="muted">Vanilla-Fische zählen nicht zum Logbuch-Fortschritt.</p></div>
+    <div class="box"><h3>Spezialisierungen</h3>
+      <p>Neben den bekannten Basis-Spezialisierungen gibt es besondere Belohnungen für das Abschließen des Logbuchs. Über den Entdecker schaltest du ein zusätzliches Fang-Biom frei, über weitere Stufen die <a href="#garantiefang">Garantiefang-Rezepte</a>.</p></div>
+  </div>
+</section>
+
+<section id="npc">
+  <h2>Fischerei-NPC</h2>
+  <div class="cols">
+    <div class="box"><h3>Menü</h3>
+      <p>An jedem CB-Spawn steht ein Fischer-NPC. Direkt erreichbar über <code>/fischerei</code> oder das Job-Untermenü des Anglers.</p>
+      <ul class="l"><li>Fischerei-Wiki, Job und Logbuch</li><li>Shop: Fischerei-Rucksack, Köder und mehr</li><li>Ankauf der gefangenen Custom-Items</li><li>Upgrades für den Rucksack</li></ul></div>
+    <div class="box"><h3>Ankauf</h3>
+      <p>Custom-Fänge sind <b>personengebunden</b>: Verkaufen kannst nur du selbst – direkt beim NPC oder gesammelt über das Fanglager deines Rucksacks. Vanilla-Items bleiben normal über <code>/markt</code> und Spielerhandel handelbar.</p>
+      <p>Pro Tag gilt ein Geld- und ein Shard-Limit, beide ausreizbar. Den Stand zeigt das Info-Icon im Menü.</p></div>
+  </div>
+  <div class="box tw" style="margin-top:22px"><h3>Tägliches Verkaufslimit</h3>
+    <table><thead><tr><th>Level</th><th class="r">Geld / Tag</th><th class="r">Shards / Tag</th></tr></thead><tbody id="limb"></tbody></table></div>
+</section>
+
+<section id="rucksack">
+  <h2>Fischerei-Rucksack</h2>
+  <div class="cols">
+    <div class="box"><h3>Allgemein</h3>
+      <p>Gibt's beim Fischerei-NPC. Rechtsklick öffnet: Köder, Fanglager, Fischer-Logbuch, Fischlexikon und Einstellungen. Das Info-Icon zeigt den Update-Status.</p>
+      <p class="muted">Gibst du den Rucksack weiter, sieht der andere nur seinen eigenen Stand – nie deine Inhalte.</p></div>
+    <div class="box"><h3>Köder</h3>
+      <p>Köder kommen in die Köderslots und werden von links nach rechts verbraucht – 1 pro erfolgreichem Fang. Sie wirken nur, wenn der Rucksack in der <b>Off-Hand</b> ist. Wie viele noch übrig sind, siehst du beim Angeln.</p>
+      <ul class="l"><li><b>Würmchen</b> – 50 % weniger Vanilla-Items beim Angeln.</li><li>Ein zweiter Köder erhöht die Chance auf kleinere Custom-Fische – praktisch auf hohem Level, um das Logbuch zu füllen.</li></ul></div>
+    <div class="box"><h3>Fanglager</h3>
+      <p>Sammelt alle Custom-Fänge in großer Menge zum schnellen Verkauf beim NPC (Rucksack in der Off-Hand). Einzelne Items lassen sich herausnehmen.</p>
+      <p>Start: <b>75 Plätze</b> und <b>2 Köderslots</b>.</p></div>
+  </div>
+  <div class="box tw" id="garantiefang" style="margin-top:22px"><h3>Garantiefang-Köder herstellen</h3>
+    <p>Über die Spezialisierungen schaltest du persönliche Rezepte frei. Es zählen <b>verschiedene</b> magische Fische. Danach verarbeitest du selbst gefangene magische Fische mit <code>/kompressor</code> zu einem Köder. Den fertigen Köder kann jeder Spieler benutzen – er garantiert einen Fang der Seltenheit.</p>
+    <table style="margin-top:12px"><thead><tr><th>Garantiert</th><th class="r">Job-Level</th><th class="r">Versch. magische Fische</th><th>Zutaten pro Köder</th></tr></thead><tbody>
+      <tr><td style="color:var(--Spektakulär);font-weight:600">Spektakulär</td><td class="r">40</td><td class="r">25</td><td>10 selbst gefangene magische Fische</td></tr>
+      <tr><td style="color:var(--Sensation);font-weight:600">Sensation</td><td class="r">50</td><td class="r">50</td><td>25 selbst gefangene magische Fische</td></tr>
+    </tbody></table></div>
+  <div class="box tw" style="margin-top:22px"><h3>Upgrades</h3>
+    <p>Beim Fischerei-NPC. Jedes Upgrade dauert <b>48 Stunden</b> – so lange ist der Rucksack nicht nutzbar.</p>
+    <table style="margin-top:12px"><thead><tr><th>Stufe</th><th class="r">Level</th><th class="r">Fanglager</th><th class="r">Köderslots</th><th class="r">Kosten</th></tr></thead><tbody id="upb"></tbody></table></div>
 </section>
 
 <section id="extra">
   <h2>Trödel &amp; Schätze</h2>
   <div class="cols">
     <div class="box"><h3>Trödel</h3><p>Schlüssel, Moos, Algen, Schädel, Verrottetes Schild, Treibholz, Altes Fass, Vermodertes Holz.</p></div>
-    <div class="box"><h3>Schätze</h3><p>Verlorenes Amulett, Verlorener Ring, Edelstein, Schatzkarte, Anker, Schöne Muschel, Logbuch, Flaschenpost.</p></div>
+    <div class="box"><h3>Schätze</h3><p>Verlorenes Amulett, Verlorener Ring, Edelstein, Schatzkarte, Anker, Schöne Muschel, Logbuch, Flaschenpost, <img src="https://items.opsucht.net/6PhMJjekiR0O.png" width="20" height="20" alt="" style="vertical-align:-4px;image-rendering:pixelated"> Knöterich.</p><p class="muted">Trödel und Schätze sind überall in gleicher Form und Menge fangbar.</p></div>
     <div class="box"><h3>Vanilla-Items</h3><p>Roher Kabeljau, Roher Lachs, Kugelfisch, Tropenfisch, Seerosenblatt, Knochen, Namensschild, Nautilusschale. Sie zählen nicht zum Logbuch-Fortschritt.</p></div>
   </div>
 </section>
@@ -142,14 +215,19 @@ const IMG="https://items.opsucht.net/";
 const SELT=["Häufig","Episch","Legendär","Spektakulär","Sensation"];
 const XP=[["Vanilla",35],["Häufig",150],["Trödel",175],["Episch",200],["Schatz",275],["Legendär",750],["Spektakulär","3.500"],["Sensation","50.000"]];
 const SZ=[["0–20",90,10,0,0],["20–30",80,20,0,0],["30–35",65,30,5,0],["35–50",50,35,15,0],["50–65",30,35,25,10],["65–85",20,25,30,25],["85–100",10,15,40,35],["100+",5,10,40,45]];
+const LIM=[["0–20","2.500.000 $","15.000"],["20–30","3.000.000 $","20.000"],["30–35","4.000.000 $","25.000"],["35–50","5.000.000 $","30.000"],["50–65","6.250.000 $","35.000"],["65–85","7.500.000 $","40.000"],["85–100","8.750.000 $","45.000"],["100+","10.000.000 $","50.000"]];
+const UP=[[1,20,"125 Plätze",3,"1.000.000 $ + 10.000 OPShards"],[2,35,"175 Plätze",4,"5.000.000 $ + 25.000 OPShards"],[3,50,"250 Plätze",5,"10.000.000 $ + 50.000 OPShards"],[4,70,"375 Plätze",5,"15.000.000 $ + 50.000 OPShards"]];
 const $=id=>document.getElementById(id);
+let nurMagisch=false;
 let fische=[],gruppen={},rar=new Set(),einzeln=false;
 const bl=f=>f.biome||gruppen[f.biom]||[];
 
 $("xpb").innerHTML=XP.map(([k,v])=>`<tr><td${SELT.includes(k)?` style="color:var(--${k});font-weight:600"`:""}>${k}</td><td>${v}</td></tr>`).join("");
 $("szb").innerHTML=SZ.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${v?v+" %":"–"}</td>`).join("")}</tr>`).join("");
-$("rar").innerHTML=SELT.map(s=>`<button class="chip" style="--c:var(--${s})" aria-pressed="false" data-s="${s}">${s}</button>`).join("");
-$("rar").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const s=b.dataset.s;rar.has(s)?rar.delete(s):rar.add(s);b.setAttribute("aria-pressed",rar.has(s));render()};
+$("limb").innerHTML=LIM.map(r=>`<tr><td>${r[0]}</td><td class="r">${r[1]}</td><td class="r">${r[2]}</td></tr>`).join("");
+$("upb").innerHTML=UP.map(r=>`<tr><td>${r[0]}</td><td class="r">${r[1]}</td><td class="r">${r[2]}</td><td class="r">${r[3]}</td><td class="r">${r[4]}</td></tr>`).join("");
+$("rar").innerHTML=SELT.map(s=>`<button class="chip" style="--c:var(--${s})" aria-pressed="false" data-s="${s}">${s}</button>`).join("")+`<button class="chip magc" aria-pressed="false" data-m="1">✯ Magisch</button>`;
+$("rar").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;if(b.dataset.m){nurMagisch=!nurMagisch;b.setAttribute("aria-pressed",nurMagisch);render();return}const s=b.dataset.s;rar.has(s)?rar.delete(s):rar.add(s);b.setAttribute("aria-pressed",rar.has(s));render()};
 $("q").oninput=$("biom").onchange=render;
 function setM(e){einzeln=e;$("m1").setAttribute("aria-pressed",!e);$("m2").setAttribute("aria-pressed",e);fillSel();render()}
 $("m1").onclick=()=>setM(false);$("m2").onclick=()=>setM(true);
@@ -161,13 +239,14 @@ function fillSel(){
 fetch("fische.json").then(r=>r.json()).then(d=>{
   fische=d.fische;gruppen=d.biomgruppen||{};
   fillSel();
+  $("magcount").textContent=fische.filter(f=>f.magisch).length;
   $("bgrid").innerHTML=Object.entries(gruppen).map(([g,l])=>`<div class="box"><h3>${g}</h3>`+(l.length?'<div class="bch">'+l.map(x=>`<span>${x}</span>`).join("")+"</div>":'<p class="muted">Keine Biome (nur Plotwelt).</p>')+"</div>").join("");
   render();
 }).catch(()=>{$("grid").textContent="fische.json konnte nicht geladen werden. Öffne die Seite über GitHub Pages oder einen lokalen Webserver."});
 
 function render(){
   const q=$("q").value.trim().toLowerCase(),b=$("biom").value;
-  const list=fische.filter(f=>(!b||(einzeln?bl(f).includes(b):f.biom===b))&&(!rar.size||rar.has(f.seltenheit))&&(!q||f.name.toLowerCase().includes(q)||(einzeln&&bl(f).some(x=>x.toLowerCase().includes(q)))));
+  const list=fische.filter(f=>(!b||(einzeln?bl(f).includes(b):f.biom===b))&&(!rar.size||rar.has(f.seltenheit))&&(!nurMagisch||f.magisch)&&(!q||f.name.toLowerCase().includes(q)||(einzeln&&bl(f).some(x=>x.toLowerCase().includes(q)))));
   const bio=gruppen[b]||[],p=$("bg");p.hidden=!b||einzeln;
   if(b&&!einzeln)p.innerHTML=`<b>Enthaltene Biome in „${b}“</b><div>`+(bio.length?bio.map(x=>`<span>${x}</span>`).join(""):'<span class="muted">Biome noch nicht eingetragen.</span>')+"</div>";
   $("count").textContent=list.length+" von "+fische.length+" Fischen";
@@ -175,7 +254,7 @@ function render(){
   list.forEach(f=>{
     const c=document.createElement("article");c.className="card";c.style.setProperty("--c",`var(--${f.seltenheit})`);
     const src=IMG+f.bild+".png";
-    c.innerHTML=`<button class="pic" aria-label="${f.name} vergrößern"><img src="${src}" alt="${f.name}" loading="lazy"></button><h3></h3><div class="rar">${f.seltenheit}</div>${einzeln?`<div class="bch">${bl(f).length?bl(f).map(x=>`<span>${x}</span>`).join(""):"<span>Keine Biome (nur Plotwelt)</span>"}</div>`:`<div class="bio">${f.biom}</div>`}<button class="more" aria-expanded="false">Infos ▾</button>`;
+    c.innerHTML=`<button class="pic" aria-label="${f.name} vergrößern"><img src="${src}" alt="${f.name}" loading="lazy"></button><h3></h3><div class="rar">${f.seltenheit}</div>${f.magisch?'<div class="mag" title="18–24 Uhr als verzauberte Variante fangbar">✯ auch magisch (18–24 Uhr)</div>':""}${einzeln?`<div class="bch">${bl(f).length?bl(f).map(x=>`<span>${x}</span>`).join(""):"<span>Keine Biome (nur Plotwelt)</span>"}</div>`:`<div class="bio">${f.biom}</div>`}<button class="more" aria-expanded="false">Infos ▾</button>`;
     c.querySelector("h3").textContent=f.name;
     c.querySelector(".pic").onclick=()=>{$("lb").firstElementChild.src=src;$("lb").classList.add("on")};
     const m=c.querySelector(".more");let box;
