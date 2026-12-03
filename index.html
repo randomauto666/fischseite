@@ -54,6 +54,11 @@ input{flex:1 1 220px}
 .note{background:#0f3a48;border-left:3px solid var(--accent);border-radius:8px;padding:10px 14px;margin-top:12px;font-size:.92rem}
 td.r,th.r{text-align:right}
 .tw{overflow-x:auto}
+.shot{margin:12px 0 0}
+.shot img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;background:#000}
+.shot figcaption{color:var(--mute);font-size:.8rem;margin-top:4px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:14px}
+.shots .shot{margin:0}
 code{background:#0f3a48;border-radius:6px;padding:1px 6px;font-size:.9em}
 ul.l{padding-left:20px;margin-top:6px}
 ul.l li+li{margin-top:4px}
@@ -74,6 +79,7 @@ p+p{margin-top:10px}
 #lb{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:9;cursor:zoom-out;padding:20px}
 #lb.on{display:grid}
 #lb img{max-width:min(90vw,520px);width:100%;image-rendering:pixelated}
+#lb.foto img{max-width:min(95vw,1100px);image-rendering:auto}
 footer{text-align:center;color:var(--mute);font-size:.88rem;padding:40px 20px 50px;border-top:1px solid var(--line);margin-top:30px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -115,13 +121,13 @@ footer{text-align:center;color:var(--mute);font-size:.88rem;padding:40px 20px 50
   <h2>Minigame</h2>
   <div class="cols">
     <div class="box"><h3>So funktioniert's</h3>
-      <p>Vanilla-Drops fängst du ganz normal. Beißt ein Custom-Fisch an, startet ein Minigame: Halte den Haken mit der Fang-Actionbar im grünen, wandernden Kreis. Verlässt er den Kreis dauerhaft, löst sich der Fang.</p></div>
+      <p>Vanilla-Drops fängst du ganz normal. Beißt ein Custom-Fisch an, startet ein Minigame: Halte den Haken mit der Fang-Actionbar im grünen, wandernden Kreis. Verlässt er den Kreis dauerhaft, löst sich der Fang.</p><figure class="shot"><img src="bilder/wiki/minigame.jpeg" alt="Das Fang-Minigame" loading="lazy"><figcaption>Das Fang-Minigame</figcaption></figure><figure class="shot"><img src="bilder/wiki/angler-station.jpeg" alt="Angler-Station" loading="lazy"><figcaption>Angler-Station</figcaption></figure></div>
     <div class="box"><h3>„Hier ist zu wenig Wasser zum Angeln!“</h3>
       <p>Vom Haken aus müssen in 6 Blöcken Umkreis mindestens 30 Wasserblöcke in gerader Linie erreichbar sein (grob 5×6 Blöcke, Tiefe egal). Wirf weiter aufs offene Wasser. Köder und Fang gehen nicht verloren.</p></div>
     <div class="box"><h3>Biomgruppen</h3>
       <p>Es zählt das Biom, in dem der Haken landet, nicht dein Standort. Keine Gruppe ist lukrativer als eine andere. Jede Gruppe hat eine feste Auswahl von 13 Custom-Fischen: 5 Häufige, 4 Epische, 2 Legendäre, 1 Spektakulärer und 1 Sensations-Fang.</p>
       <p>Im End sowie in nicht aufgeführten Biomen und auf der Redstone-Welt ist Fischen als Fallback aktuell nicht möglich – das ist so gewollt. Über den Entdecker (Spezialisierung) lässt sich ein zusätzliches Fang-Biom freischalten.</p>
-      <p class="muted">Auf dem CityBuild kannst du ein Angelplot einrichten. Das komplette Fischerei-Logbuch bringt über die Spezialisierungen bis zu 50 Mio. zusätzliche Job-XP.</p></div>
+      <p class="muted">Auf dem CityBuild kannst du ein Angelplot einrichten. Das komplette Fischerei-Logbuch bringt über die Spezialisierungen bis zu 50 Mio. zusätzliche Job-XP.</p><figure class="shot"><img src="bilder/wiki/biomgruppen.jpeg" alt="Biomgruppen" loading="lazy"><figcaption>Biomgruppen</figcaption></figure></div>
   </div>
 </section>
 
@@ -134,7 +140,8 @@ footer{text-align:center;color:var(--mute);font-size:.88rem;padding:40px 20px 50
 <section id="xp">
   <h2>Job-XP je Fang</h2>
   <div class="box"><table class="xp"><thead><tr><th>Kategorie / Seltenheit</th><th>Job-XP</th></tr></thead><tbody id="xpb"></tbody></table>
-    <p class="note">„Sensation“ ist so selten, dass der Fang eigens im Logbuch vermerkt wird. Du kannst ihn als Trophäe aufs Plot stellen oder für besonders viel Geld beim Fischerei-NPC verkaufen.</p></div>
+    <p class="note">„Sensation“ ist so selten, dass der Fang eigens im Logbuch vermerkt wird. Du kannst ihn als Trophäe aufs Plot stellen oder für besonders viel Geld beim Fischerei-NPC verkaufen.</p>
+    <div class="shots"><figure class="shot"><img src="bilder/wiki/seltenheit-haeufig.png" alt="Häufig" loading="lazy"><figcaption>Häufig</figcaption></figure><figure class="shot"><img src="bilder/wiki/seltenheit-episch.png" alt="Episch" loading="lazy"><figcaption>Episch</figcaption></figure><figure class="shot"><img src="bilder/wiki/seltenheit-legendaer.png" alt="Legendär" loading="lazy"><figcaption>Legendär</figcaption></figure><figure class="shot"><img src="bilder/wiki/seltenheit-spektakulaer.png" alt="Spektakulär" loading="lazy"><figcaption>Spektakulär</figcaption></figure></div></div>
 </section>
 
 <section id="groessen">
@@ -150,12 +157,12 @@ footer{text-align:center;color:var(--mute);font-size:.88rem;padding:40px 20px 50
   <div class="cols">
     <div class="box"><h3>Öffnen</h3>
       <p><code>/logbuch</code> zeigt dein Logbuch, <code>/logbuch &lt;Name&gt;</code> das eines anderen Spielers.</p>
-      <p>Die Fänge sind nach Größenklasse (Klein, Mittel, Groß, Riesig) sortiert, innerhalb einer Klasse nach Seltenheit filterbar. Zu jedem Fang: Bild, Name, Fangdatum und Biomgruppe. Noch nicht gefangene Fische sind graue Platzhalter.</p></div>
+      <p>Die Fänge sind nach Größenklasse (Klein, Mittel, Groß, Riesig) sortiert, innerhalb einer Klasse nach Seltenheit filterbar. Zu jedem Fang: Bild, Name, Fangdatum und Biomgruppe. Noch nicht gefangene Fische sind graue Platzhalter.</p><figure class="shot"><img src="bilder/wiki/logbuch.png" alt="Das Fischer-Logbuch" loading="lazy"><figcaption>Das Fischer-Logbuch</figcaption></figure></div>
     <div class="box"><h3>Fortschritt &amp; Belohnungen</h3>
       <p>Das Infosymbol zeigt deinen Gesamtfortschritt in der gewählten Größenklasse. Für alle Fische einer Größenklasse gibt es über die Spezialisierungen teils mehrere Millionen Job-XP – insgesamt bis zu 50 Mio.</p>
-      <p class="muted">Vanilla-Fische zählen nicht zum Logbuch-Fortschritt.</p></div>
+      <p class="muted">Vanilla-Fische zählen nicht zum Logbuch-Fortschritt.</p><figure class="shot"><img src="bilder/wiki/logbuch-fortschritt.png" alt="Fortschritt je Größenklasse" loading="lazy"><figcaption>Fortschritt je Größenklasse</figcaption></figure></div>
     <div class="box"><h3>Spezialisierungen</h3>
-      <p>Neben den bekannten Basis-Spezialisierungen gibt es besondere Belohnungen für das Abschließen des Logbuchs. Über den Entdecker schaltest du ein zusätzliches Fang-Biom frei, über weitere Stufen die <a href="#garantiefang">Garantiefang-Rezepte</a>.</p></div>
+      <p>Neben den bekannten Basis-Spezialisierungen gibt es besondere Belohnungen für das Abschließen des Logbuchs. Über den Entdecker schaltest du ein zusätzliches Fang-Biom frei, über weitere Stufen die <a href="#garantiefang">Garantiefang-Rezepte</a>.</p><figure class="shot"><img src="bilder/wiki/spezialisierungen.png" alt="Spezialisierungen des Anglers" loading="lazy"><figcaption>Spezialisierungen des Anglers</figcaption></figure></div>
   </div>
 </section>
 
@@ -164,10 +171,10 @@ footer{text-align:center;color:var(--mute);font-size:.88rem;padding:40px 20px 50
   <div class="cols">
     <div class="box"><h3>Menü</h3>
       <p>An jedem CB-Spawn steht ein Fischer-NPC. Direkt erreichbar über <code>/fischerei</code> oder das Job-Untermenü des Anglers.</p>
-      <ul class="l"><li>Fischerei-Wiki, Job und Logbuch</li><li>Shop: Fischerei-Rucksack, Köder und mehr</li><li>Ankauf der gefangenen Custom-Items</li><li>Upgrades für den Rucksack</li></ul></div>
+      <ul class="l"><li>Fischerei-Wiki, Job und Logbuch</li><li>Shop: Fischerei-Rucksack, Köder und mehr</li><li>Ankauf der gefangenen Custom-Items</li><li>Upgrades für den Rucksack</li></ul><figure class="shot"><img src="bilder/wiki/fischerei-menue.png" alt="Menü des Fischerei-NPCs" loading="lazy"><figcaption>Menü des Fischerei-NPCs</figcaption></figure><figure class="shot"><img src="bilder/wiki/shop.png" alt="Shop" loading="lazy"><figcaption>Shop</figcaption></figure></div>
     <div class="box"><h3>Ankauf</h3>
       <p>Custom-Fänge sind <b>personengebunden</b>: Verkaufen kannst nur du selbst – direkt beim NPC oder gesammelt über das Fanglager deines Rucksacks. Vanilla-Items bleiben normal über <code>/markt</code> und Spielerhandel handelbar.</p>
-      <p>Pro Tag gilt ein Geld- und ein Shard-Limit, beide ausreizbar. Den Stand zeigt das Info-Icon im Menü.</p></div>
+      <p>Pro Tag gilt ein Geld- und ein Shard-Limit, beide ausreizbar. Den Stand zeigt das Info-Icon im Menü.</p><figure class="shot"><img src="bilder/wiki/ankauf.png" alt="Ankauf" loading="lazy"><figcaption>Ankauf</figcaption></figure></div>
   </div>
   <div class="box tw" style="margin-top:22px"><h3>Tägliches Verkaufslimit</h3>
     <table><thead><tr><th>Level</th><th class="r">Geld / Tag</th><th class="r">Shards / Tag</th></tr></thead><tbody id="limb"></tbody></table></div>
@@ -178,13 +185,13 @@ footer{text-align:center;color:var(--mute);font-size:.88rem;padding:40px 20px 50
   <div class="cols">
     <div class="box"><h3>Allgemein</h3>
       <p>Gibt's beim Fischerei-NPC. Rechtsklick öffnet: Köder, Fanglager, Fischer-Logbuch, Fischlexikon und Einstellungen. Das Info-Icon zeigt den Update-Status.</p>
-      <p class="muted">Gibst du den Rucksack weiter, sieht der andere nur seinen eigenen Stand – nie deine Inhalte.</p></div>
+      <p class="muted">Gibst du den Rucksack weiter, sieht der andere nur seinen eigenen Stand – nie deine Inhalte.</p><figure class="shot"><img src="bilder/wiki/rucksack.png" alt="Menü des Rucksacks" loading="lazy"><figcaption>Menü des Rucksacks</figcaption></figure></div>
     <div class="box"><h3>Köder</h3>
       <p>Köder kommen in die Köderslots und werden von links nach rechts verbraucht – 1 pro erfolgreichem Fang. Sie wirken nur, wenn der Rucksack in der <b>Off-Hand</b> ist. Wie viele noch übrig sind, siehst du beim Angeln.</p>
-      <ul class="l"><li><b>Würmchen</b> – 50 % weniger Vanilla-Items beim Angeln.</li><li>Ein zweiter Köder erhöht die Chance auf kleinere Custom-Fische – praktisch auf hohem Level, um das Logbuch zu füllen.</li></ul></div>
+      <ul class="l"><li><b>Würmchen</b> – 50 % weniger Vanilla-Items beim Angeln.</li><li>Ein zweiter Köder erhöht die Chance auf kleinere Custom-Fische – praktisch auf hohem Level, um das Logbuch zu füllen.</li></ul><figure class="shot"><img src="bilder/wiki/koederslot.png" alt="Köderslots" loading="lazy"><figcaption>Köderslots</figcaption></figure><figure class="shot"><img src="bilder/wiki/koeder-wuermchen.png" alt="Köder „Würmchen“" loading="lazy"><figcaption>Köder „Würmchen“</figcaption></figure></div>
     <div class="box"><h3>Fanglager</h3>
       <p>Sammelt alle Custom-Fänge in großer Menge zum schnellen Verkauf beim NPC (Rucksack in der Off-Hand). Einzelne Items lassen sich herausnehmen.</p>
-      <p>Start: <b>75 Plätze</b> und <b>2 Köderslots</b>.</p></div>
+      <p>Start: <b>75 Plätze</b> und <b>2 Köderslots</b>.</p><figure class="shot"><img src="bilder/wiki/fanglager.png" alt="Das Fanglager" loading="lazy"><figcaption>Das Fanglager</figcaption></figure></div>
   </div>
   <div class="box tw" id="garantiefang" style="margin-top:22px"><h3>Garantiefang-Köder herstellen</h3>
     <p>Über die Spezialisierungen schaltest du persönliche Rezepte frei. Es zählen <b>verschiedene</b> magische Fische. Danach verarbeitest du selbst gefangene magische Fische mit <code>/kompressor</code> zu einem Köder. Den fertigen Köder kann jeder Spieler benutzen – er garantiert einen Fang der Seltenheit.</p>
@@ -194,7 +201,7 @@ footer{text-align:center;color:var(--mute);font-size:.88rem;padding:40px 20px 50
     </tbody></table></div>
   <div class="box tw" style="margin-top:22px"><h3>Upgrades</h3>
     <p>Beim Fischerei-NPC. Jedes Upgrade dauert <b>48 Stunden</b> – so lange ist der Rucksack nicht nutzbar.</p>
-    <table style="margin-top:12px"><thead><tr><th>Stufe</th><th class="r">Level</th><th class="r">Fanglager</th><th class="r">Köderslots</th><th class="r">Kosten</th></tr></thead><tbody id="upb"></tbody></table></div>
+    <table style="margin-top:12px"><thead><tr><th>Stufe</th><th class="r">Level</th><th class="r">Fanglager</th><th class="r">Köderslots</th><th class="r">Kosten</th></tr></thead><tbody id="upb"></tbody></table><figure class="shot"><img src="bilder/wiki/upgrade-stufe1.png" alt="Rucksack-Upgrade Stufe 1" loading="lazy"><figcaption>Rucksack-Upgrade Stufe 1</figcaption></figure></div>
 </section>
 
 <section id="extra">
@@ -256,7 +263,7 @@ function render(){
     const src=IMG+f.bild+".png";
     c.innerHTML=`<button class="pic" aria-label="${f.name} vergrößern"><img src="${src}" alt="${f.name}" loading="lazy"></button><h3></h3><div class="rar">${f.seltenheit}</div>${f.magisch?'<div class="mag" title="18–24 Uhr als verzauberte Variante fangbar">✯ auch magisch (18–24 Uhr)</div>':""}${einzeln?`<div class="bch">${bl(f).length?bl(f).map(x=>`<span>${x}</span>`).join(""):"<span>Keine Biome (nur Plotwelt)</span>"}</div>`:`<div class="bio">${f.biom}</div>`}<button class="more" aria-expanded="false">Infos ▾</button>`;
     c.querySelector("h3").textContent=f.name;
-    c.querySelector(".pic").onclick=()=>{$("lb").firstElementChild.src=src;$("lb").classList.add("on")};
+    c.querySelector(".pic").onclick=()=>{$("lb").firstElementChild.src=src;$("lb").classList.remove("foto");$("lb").classList.add("on")};
     const m=c.querySelector(".more");let box;
     m.onclick=()=>{
       if(box){box.remove();box=null;m.textContent="Infos ▾";m.setAttribute("aria-expanded","false");return}
@@ -267,7 +274,8 @@ function render(){
     g.appendChild(c);
   });
 }
-$("lb").onclick=()=>$("lb").classList.remove("on");
+$("lb").onclick=()=>$("lb").classList.remove("on","foto");
+document.addEventListener("click",e=>{const i=e.target.closest(".shot img");if(!i)return;$("lb").firstElementChild.src=i.src;$("lb").classList.add("on","foto")});
 addEventListener("keydown",e=>{if(e.key==="Escape")$("lb").classList.remove("on")});
 </script>
 </body>
