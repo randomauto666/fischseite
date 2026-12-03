@@ -59,6 +59,9 @@ td.r,th.r{text-align:right}
 .shot figcaption{color:var(--mute);font-size:.8rem;margin-top:4px}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:14px}
 .shots .shot{margin:0}
+.items td{vertical-align:middle}
+.items .ic{width:40px;height:40px;image-rendering:pixelated;cursor:zoom-in;display:block}
+.kat{display:inline-block;font-size:.8rem;border-radius:99px;padding:1px 10px;background:#0f3a48}
 code{background:#0f3a48;border-radius:6px;padding:1px 6px;font-size:.9em}
 ul.l{padding-left:20px;margin-top:6px}
 ul.l li+li{margin-top:4px}
@@ -89,7 +92,7 @@ footer{text-align:center;color:var(--mute);font-size:.88rem;padding:40px 20px 50
   <img src="logo.png" alt="OPSUCHT Logo" style="display:block;margin:0 auto;width:min(260px,60vw);height:auto">
   <h1>Fischiges Anglerleben</h1>
   <p class="lead">Alle Custom-Fische des Angler-Jobs auf einen Blick: Biomgruppe, Seltenheit, magische Varianten, Job-XP, Logbuch, Fischerei-NPC und Rucksack.</p>
-  <nav><a href="#fische">Fische</a><a href="#magisch">Magische Fische</a><a href="#minigame">Minigame</a><a href="#biome">Biome</a><a href="#xp">Job-XP</a><a href="#groessen">Größen</a><a href="#logbuch">Logbuch</a><a href="#npc">Fischerei-NPC</a><a href="#rucksack">Rucksack</a><a href="#extra">Trödel &amp; Schätze</a></nav>
+  <nav><a href="#fische">Fische</a><a href="#magisch">Magische Fische</a><a href="#minigame">Minigame</a><a href="#biome">Biome</a><a href="#xp">Job-XP</a><a href="#groessen">Größen</a><a href="#logbuch">Logbuch</a><a href="#npc">Fischerei-NPC</a><a href="#rucksack">Rucksack</a><a href="#extra">Trödel, Schätze &amp; Vanilla</a></nav>
 </header>
 
 <main class="wrap">
@@ -205,12 +208,11 @@ footer{text-align:center;color:var(--mute);font-size:.88rem;padding:40px 20px 50
 </section>
 
 <section id="extra">
-  <h2>Trödel &amp; Schätze</h2>
-  <div class="cols">
-    <div class="box"><h3>Trödel</h3><p>Schlüssel, Moos, Algen, Schädel, Verrottetes Schild, Treibholz, Altes Fass, Vermodertes Holz.</p></div>
-    <div class="box"><h3>Schätze</h3><p>Verlorenes Amulett, Verlorener Ring, Edelstein, Schatzkarte, Anker, Schöne Muschel, Logbuch, Flaschenpost, <img src="https://items.opsucht.net/6PhMJjekiR0O.png" width="20" height="20" alt="" style="vertical-align:-4px;image-rendering:pixelated"> Knöterich.</p><p class="muted">Trödel und Schätze sind überall in gleicher Form und Menge fangbar.</p></div>
-    <div class="box"><h3>Vanilla-Items</h3><p>Roher Kabeljau, Roher Lachs, Kugelfisch, Tropenfisch, Seerosenblatt, Knochen, Namensschild, Nautilusschale. Sie zählen nicht zum Logbuch-Fortschritt.</p></div>
-  </div>
+  <h2>Trödel, Schätze &amp; Vanilla-Items</h2>
+  <p class="muted" style="margin-bottom:14px">Nicht an eine Biomgruppe gebunden – überall in gleicher Form und Menge fangbar. Klick aufs Bild vergrößert.</p>
+  <div class="chips" id="xcat"></div>
+  <div class="box tw"><table class="items"><thead><tr><th>Bild</th><th>Name</th><th>Kategorie</th><th class="r">Job-XP</th><th>Logbuch</th></tr></thead><tbody id="xb"></tbody></table></div>
+  <p class="muted" style="margin-top:10px;font-size:.85rem">Bilder: Item-Texturen des Server-Packs bzw. Minecraft.</p>
 </section>
 </main>
 
@@ -231,6 +233,16 @@ const bl=f=>f.biome||gruppen[f.biom]||[];
 
 $("xpb").innerHTML=XP.map(([k,v])=>`<tr><td${SELT.includes(k)?` style="color:var(--${k});font-weight:600"`:""}>${k}</td><td>${v}</td></tr>`).join("");
 $("szb").innerHTML=SZ.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${v?v+" %":"–"}</td>`).join("")}</tr>`).join("");
+const XI=[["schluessel","Schlüssel","Trödel"],["moos","Moos","Trödel"],["algen","Algen","Trödel"],["schaedel","Schädel","Trödel"],["verrottetes-schild","Verrottetes Schild","Trödel"],["treibholz","Treibholz","Trödel"],["altes-fass","Altes Fass","Trödel"],["vermodertes-holz","Vermodertes Holz","Trödel"],
+["verlorenes-amulett","Verlorenes Amulett","Schatz"],["verlorener-ring","Verlorener Ring","Schatz"],["edelstein","Edelstein","Schatz"],["schatzkarte","Schatzkarte","Schatz"],["anker","Anker","Schatz"],["schoene-muschel","Schöne Muschel","Schatz"],["logbuch","Logbuch","Schatz"],["flaschenpost","Flaschenpost","Schatz"],["knoeterich","Knöterich","Schatz"],
+["vanilla-cod","Roher Kabeljau","Vanilla"],["vanilla-salmon","Roher Lachs","Vanilla"],["vanilla-pufferfish","Kugelfisch","Vanilla"],["vanilla-tropical_fish","Tropenfisch","Vanilla"],["vanilla-lily_pad","Seerosenblatt","Vanilla"],["vanilla-bone","Knochen","Vanilla"],["vanilla-name_tag","Namensschild","Vanilla"],["vanilla-nautilus_shell","Nautilusschale","Vanilla"]];
+const XXP={"Trödel":175,"Schatz":275,"Vanilla":35},XC={"Trödel":"#c9a46b","Schatz":"#ffd54a","Vanilla":"#8fd18b"};
+let xk="";
+function xr(){$("xb").innerHTML=XI.filter(i=>!xk||i[2]===xk).map(([f,n,k])=>`<tr><td><img class="ic" src="bilder/items/${f}.png" alt="${n}" loading="lazy"></td><td>${n}</td><td><span class="kat" style="color:${XC[k]}">${k}</span></td><td class="r">${XXP[k]}</td><td>${k==="Vanilla"?'<span class="muted">zählt nicht</span>':"✓"}</td></tr>`).join("")}
+$("xcat").innerHTML=["Trödel","Schatz","Vanilla"].map(k=>`<button class="chip" style="--c:${XC[k]}" aria-pressed="false" data-k="${k}">${k} (${XI.filter(i=>i[2]===k).length})</button>`).join("");
+$("xcat").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;xk=xk===b.dataset.k?"":b.dataset.k;[...$("xcat").children].forEach(c=>c.setAttribute("aria-pressed",c.dataset.k===xk));xr()};
+$("xb").onclick=e=>{const i=e.target.closest(".ic");if(!i)return;$("lb").firstElementChild.src=i.src;$("lb").classList.remove("foto");$("lb").classList.add("on")};
+xr();
 $("limb").innerHTML=LIM.map(r=>`<tr><td>${r[0]}</td><td class="r">${r[1]}</td><td class="r">${r[2]}</td></tr>`).join("");
 $("upb").innerHTML=UP.map(r=>`<tr><td>${r[0]}</td><td class="r">${r[1]}</td><td class="r">${r[2]}</td><td class="r">${r[3]}</td><td class="r">${r[4]}</td></tr>`).join("");
 $("rar").innerHTML=SELT.map(s=>`<button class="chip" style="--c:var(--${s})" aria-pressed="false" data-s="${s}">${s}</button>`).join("")+`<button class="chip magc" aria-pressed="false" data-m="1">✯ Magisch</button>`;
